@@ -1,5 +1,10 @@
+import sys
+import os
+
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 from flask import Flask, jsonify
-from monitor import run_monitor
+import monitor
 
 app = Flask(__name__)
 
@@ -7,5 +12,6 @@ app = Flask(__name__)
 def home():
     return jsonify({
         "status": "ok",
-        "results": run_monitor()
+        "results": monitor.run_monitor()
     })
+
